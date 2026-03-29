@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envify Subscription — All Premium, One Place</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="Envify logo(green).jpeg" type="image/png">
+<style>
+  :root {
+    --green: #22c55e;
+    --green-dark: #16a34a;
+    --green-glow: rgba(34,197,94,0.35);
+    --bg: #030712;
+    --bg2: #0a0f1e;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --text: #f0fdf4;
+    --muted: rgba(240,253,244,0.55);
+    --purple: #7c3aed;
+    --blue: #1d4ed8;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+  body::before {
+    content:''; position:fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:0; opacity:0.6;
+  }
+
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6%; background: rgba(3,7,18,0.7);
+    backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border); transition: background .3s;
+  }
+  .nav-logo img { height: 36px; border-radius: 10px; }
+  .nav-logo-text { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:var(--green); }
+  .nav-links { display:flex; gap:32px; list-style:none; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:500; transition:color .3s; }
+  .nav-links a:hover { color:var(--green); }
+  .nav-cta { background: var(--green); color: #030712; padding: 10px 24px; border-radius: 100px; font-weight:700; font-size:14px; text-decoration:none; transition: all .3s; box-shadow: 0 0 20px var(--green-glow); }
+  .nav-cta:hover { transform:translateY(-2px); box-shadow: 0 0 35px var(--green-glow); }
+
+  .hero { min-height: 100vh; display:flex; align-items:center; justify-content:center; text-align:center; position:relative; padding: 120px 6% 80px; overflow:hidden; }
+  .hero-bg { position:absolute; inset:0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(34,197,94,0.12) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 20% 80%, rgba(124,58,237,0.15) 0%, transparent 50%), radial-gradient(ellipse 50% 40% at 80% 70%, rgba(29,78,216,0.12) 0%, transparent 50%), var(--bg); z-index:0; }
+  .orb { position:absolute; border-radius:50%; filter:blur(80px); opacity:0.3; animation: floatOrb 8s ease-in-out infinite; }
+  .orb1 { width:500px; height:500px; background:radial-gradient(circle, var(--green), transparent); top:-100px; left:-100px; animation-duration:10s; }
+  .orb2 { width:400px; height:400px; background:radial-gradient(circle, var(--purple), transparent); bottom:-50px; right:-80px; animation-duration:12s; animation-delay:-4s; }
+  .orb3 { width:300px; height:300px; background:radial-gradient(circle, var(--blue), transparent); bottom:100px; left:30%; animation-duration:9s; animation-delay:-2s; }
+  @keyframes floatOrb { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(30px,-20px) scale(1.05);} 66%{transform:translate(-20px,30px) scale(0.95);} }
+  .hero-grid { position:absolute; inset:0; background-image: linear-gradient(rgba(34,197,94,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,0.04) 1px, transparent 1px); background-size: 60px 60px; z-index:0; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%); }
+  .hero-content { position:relative; z-index:2; max-width:900px; }
+  .hero-badge { display:inline-flex; align-items:center; gap:8px; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); border-radius:100px; padding: 8px 20px; font-size:13px; font-weight:600; color:var(--green); margin-bottom:32px; animation: fadeUp .8s ease both; }
+  .badge-dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .hero h1 { font-family:'Syne',sans-serif; font-size: clamp(2.8rem, 6vw, 5rem); font-weight:800; line-height:1.08; letter-spacing:-1px; animation: fadeUp .8s .1s ease both; }
+  .hero h1 span { background: linear-gradient(135deg, var(--green), #86efac, var(--green)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .hero-sub { margin-top:24px; font-size: clamp(1rem, 2vw, 1.2rem); color:var(--muted); max-width:620px; margin-inline:auto; line-height:1.7; animation: fadeUp .8s .2s ease both; }
+  .hero-btns { margin-top:40px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap; animation: fadeUp .8s .3s ease both; }
+  .btn-primary { background: var(--green); color: #030712; padding: 16px 40px; border-radius:100px; font-weight:700; font-size:16px; text-decoration:none; border:none; cursor:pointer; transition: all .3s; box-shadow: 0 0 30px var(--green-glow), 0 0 60px rgba(34,197,94,0.15); position:relative; overflow:hidden; display:inline-block; }
+  .btn-primary::after { content:''; position:absolute; inset:0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transform: translateX(-100%); transition: transform .5s; }
+  .btn-primary:hover::after { transform:translateX(100%); }
+  .btn-primary:hover { transform:translateY(-3px); box-shadow:0 0 50px var(--green-glow); }
+  .btn-secondary { background: var(--glass); color: var(--text); padding: 16px 40px; border-radius:100px; font-weight:600; font-size:16px; text-decoration:none; border: 1px solid var(--glass-border); transition: all .3s; backdrop-filter:blur(10px); display:inline-block; }
+  .btn-secondary:hover { border-color:rgba(34,197,94,0.4); background:rgba(34,197,94,0.08); transform:translateY(-2px); }
+  .hero-floats { position:absolute; inset:0; z-index:1; pointer-events:none; }
+  .float-card { position:absolute; background: rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); backdrop-filter:blur(10px); border-radius:16px; padding:12px 16px; display:flex; align-items:center; gap:10px; font-size:13px; font-weight:500; animation: floatCard 6s ease-in-out infinite; }
+  .float-card:nth-child(1) { top:18%; left:5%; animation-delay:-1s; }
+  .float-card:nth-child(2) { top:25%; right:5%; animation-delay:-3s; }
+  .float-card:nth-child(3) { bottom:20%; left:7%; animation-delay:-2s; }
+  .float-card:nth-child(4) { bottom:25%; right:7%; animation-delay:-4s; }
+  @keyframes floatCard { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+
+  .logos-bar { padding: 40px 6%; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); text-align:center; }
+  .logos-bar p { color:var(--muted); font-size:12px; letter-spacing:3px; text-transform:uppercase; margin-bottom:28px; }
+  .logos-track { display:flex; align-items:center; justify-content:center; gap:48px; flex-wrap:wrap; }
+  .logo-item { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; color:rgba(255,255,255,0.25); transition:color .3s; cursor:default; }
+  .logo-item:hover { color:var(--green); }
+
+  section { padding:100px 6%; position:relative; }
+  .section-label { display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--green); font-weight:600; margin-bottom:20px; }
+  .section-label::before { content:''; width:24px; height:1px; background:var(--green); }
+  h2 { font-family:'Syne',sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight:800; line-height:1.15; letter-spacing:-0.5px; }
+  h2 em { font-style:normal; color:var(--green); }
+
+  /* ENVATO */
+  .envato-section { background: linear-gradient(180deg, var(--bg) 0%, rgba(10,15,30,0.5) 100%); }
+  .envato-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; max-width:1200px; margin:0 auto; }
+  .envato-text p { color:var(--muted); margin-top:20px; line-height:1.8; font-size:1rem; max-width:480px; }
+  .envato-features { margin-top:40px; display:flex; flex-direction:column; gap:16px; }
+  .feat-item { display:flex; align-items:center; gap:16px; background:var(--glass); border:1px solid var(--glass-border); border-radius:16px; padding:16px 20px; transition:all .3s; }
+  .feat-item:hover { border-color:rgba(34,197,94,0.4); background:rgba(34,197,94,0.06); transform:translateX(8px); }
+  .feat-icon { width:44px; height:44px; border-radius:12px; background:rgba(34,197,94,0.15); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+  .feat-text h4 { font-size:15px; font-weight:600; }
+  .feat-text p { font-size:13px; color:var(--muted); margin-top:2px; }
+  .envato-card { background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(22,163,74,0.05)); border: 1px solid rgba(34,197,94,0.2); border-radius:28px; padding:40px; position:relative; overflow:hidden; backdrop-filter:blur(10px); }
+  .envato-card::before { content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%; background: conic-gradient(from 0deg, transparent, rgba(34,197,94,0.1), transparent 30%); animation: spin 8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .envato-card-inner { position:relative; z-index:1; }
+  .envato-card-logo { font-family:'Syne',sans-serif; font-size:28px; font-weight:800; color:var(--green); margin-bottom:20px; }
+  .envato-stat { display:flex; justify-content:space-between; gap:24px; margin-top:24px; }
+  .estat { text-align:center; }
+  .estat-num { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--green); }
+  .estat-label { font-size:12px; color:var(--muted); margin-top:4px; }
+  .envato-mini-cards { display:flex; flex-direction:column; gap:12px; margin-top:24px; }
+  .mini-card { background:rgba(0,0,0,0.3); border-radius:12px; padding:12px 16px; display:flex; align-items:center; gap:12px; font-size:14px; }
+  .mini-badge { margin-left:auto; font-size:11px; background:rgba(34,197,94,0.2); color:var(--green); padding:3px 10px; border-radius:100px; }
+
+  /* PRODUCTS */
+  .products-section { background: var(--bg2); }
+  .products-header { text-align:center; max-width:600px; margin:0 auto 60px; }
+  .products-header p { color:var(--muted); margin-top:16px; line-height:1.7; }
+  .products-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:28px; max-width:1300px; margin:0 auto; }
+
+  .product-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius:24px; overflow:hidden; transition: all .4s; position:relative; backdrop-filter:blur(10px); display:flex; flex-direction:column; }
+  .product-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background: linear-gradient(90deg, transparent, rgba(34,197,94,0.5), transparent); opacity:0; transition:.4s; z-index:2; }
+  .product-card:hover { transform:translateY(-10px); border-color:rgba(34,197,94,0.35); box-shadow:0 24px 70px rgba(0,0,0,0.5), 0 0 50px rgba(34,197,94,0.1); }
+  .product-card:hover::before { opacity:1; }
+  .product-card.featured { border-color:rgba(34,197,94,0.4); background:rgba(34,197,94,0.05); }
+
+  .product-img-wrap { width:100%; height:190px; overflow:hidden; position:relative; background: linear-gradient(135deg, #0a1628, #0f2040); flex-shrink:0; }
+  .product-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .5s; display:block; }
+  .product-card:hover .product-img-wrap img { transform:scale(1.07); }
+  .product-img-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, transparent 30%, rgba(3,7,18,0.85)); }
+  .card-badge-top { position:absolute; top:14px; right:14px; z-index:3; background:var(--green); color:#030712; font-size:11px; font-weight:700; padding:5px 14px; border-radius:100px; box-shadow:0 0 15px rgba(34,197,94,0.5); }
+  .card-badge-save { position:absolute; top:14px; left:14px; z-index:3; background:rgba(251,191,36,0.92); color:#030712; font-size:11px; font-weight:700; padding:5px 12px; border-radius:100px; }
+
+  .product-card-body { padding:24px 24px 28px; flex:1; display:flex; flex-direction:column; }
+  .card-header { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .card-logo { width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; }
+  .card-logo.envato { background:rgba(34,197,94,0.15); }
+  .card-logo.netflix { background:rgba(229,9,20,0.15); }
+  .card-logo.spotify { background:rgba(30,215,96,0.15); }
+  .card-logo.youtube { background:rgba(255,0,0,0.12); }
+  .card-logo.canva { background:rgba(0,196,204,0.15); }
+  .product-card h3 { font-family:'Syne',sans-serif; font-size:20px; font-weight:700; }
+  .product-card .benefit { color:var(--muted); font-size:13.5px; line-height:1.65; flex:1; }
+
+  .card-price-block { margin-top:20px; padding-top:18px; border-top:1px solid var(--glass-border); display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; }
+  .price-old { font-size:14px; color:rgba(255,255,255,0.3); text-decoration:line-through; font-weight:500; margin-bottom:2px; }
+  .price-now { font-family:'Syne',sans-serif; font-size:30px; font-weight:800; color:var(--green); line-height:1; }
+  .price-now small { font-size:13px; font-weight:400; color:var(--muted); }
+  .price-save { background:rgba(34,197,94,0.15); color:var(--green); font-size:12px; font-weight:700; padding:4px 10px; border-radius:8px; margin-bottom:4px; white-space:nowrap; }
+
+  .card-btn { display:block; margin-top:20px; background: var(--green); color:#030712; text-align:center; padding:14px; border-radius:100px; font-weight:700; font-size:14px; text-decoration:none; border:none; cursor:pointer; transition:all .3s; box-shadow: 0 0 20px rgba(34,197,94,0.3); width:100%; }
+  .card-btn:hover { transform:translateY(-2px); box-shadow:0 0 35px rgba(34,197,94,0.5); }
+  .card-btn.secondary { background:transparent; color:var(--text); border:1px solid var(--glass-border); box-shadow:none; }
+  .card-btn.secondary:hover { border-color:rgba(34,197,94,0.5); color:var(--green); background:rgba(34,197,94,0.07); }
+
+  /* TRUST */
+  .trust-section { text-align:center; }
+  .trust-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:24px; max-width:1100px; margin:60px auto 0; }
+  .trust-card { background:var(--glass); border:1px solid var(--glass-border); border-radius:24px; padding:36px 28px; transition:all .4s; position:relative; overflow:hidden; backdrop-filter:blur(10px); }
+  .trust-card:hover { transform:translateY(-6px); box-shadow:0 0 40px rgba(34,197,94,0.15); border-color:rgba(34,197,94,0.3); }
+  .trust-icon { font-size:36px; margin-bottom:20px; display:block; }
+  .trust-card h3 { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; }
+  .trust-card p { color:var(--muted); margin-top:10px; font-size:14px; line-height:1.7; }
+
+  .stats-section { background: linear-gradient(135deg, rgba(34,197,94,0.06) 0%, rgba(124,58,237,0.06) 100%); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); padding: 80px 6%; }
+  .stats-inner { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:40px; max-width:1000px; margin:0 auto; text-align:center; }
+  .stat-num { font-family:'Syne',sans-serif; font-size:3rem; font-weight:800; color:var(--green); line-height:1; }
+  .stat-label { color:var(--muted); margin-top:8px; font-size:14px; }
+
+  .testi-header { text-align:center; max-width:600px; margin:0 auto 60px; }
+  .testi-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:24px; max-width:1200px; margin:0 auto; }
+  .testi-card { background:var(--glass); border:1px solid var(--glass-border); border-radius:24px; padding:32px; backdrop-filter:blur(10px); transition:all .3s; }
+  .testi-card:hover { border-color:rgba(34,197,94,0.3); transform:translateY(-4px); }
+  .stars { color:#fbbf24; font-size:16px; margin-bottom:16px; letter-spacing:2px; }
+  .testi-text { color:var(--muted); font-size:15px; line-height:1.8; font-style:italic; }
+  .testi-author { display:flex; align-items:center; gap:12px; margin-top:24px; }
+  .testi-avatar { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg, var(--green-dark), var(--purple)); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; }
+  .testi-name { font-weight:600; font-size:15px; }
+  .testi-role { font-size:12px; color:var(--muted); }
+
+  .offer-section { padding:60px 6%; }
+  .offer-inner { max-width:1000px; margin:0 auto; background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(124,58,237,0.12)); border:1px solid rgba(34,197,94,0.25); border-radius:32px; padding:64px; text-align:center; position:relative; overflow:hidden; }
+  .offer-inner::before { content:''; position:absolute; top:-2px; left:20%; right:20%; height:2px; background: linear-gradient(90deg, transparent, var(--green), transparent); }
+  .offer-tag { display:inline-block; background: rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.3); color:#fbbf24; padding:8px 20px; border-radius:100px; font-size:13px; font-weight:700; letter-spacing:1px; margin-bottom:24px; }
+  .offer-inner h2 { font-size:clamp(1.8rem,4vw,2.8rem); }
+  .offer-inner p { color:var(--muted); margin-top:16px; font-size:1rem; line-height:1.7; max-width:500px; margin-inline:auto; }
+
+  .cta-section { text-align:center; padding:120px 6%; background: linear-gradient(180deg, var(--bg) 0%, rgba(34,197,94,0.04) 50%, var(--bg) 100%); }
+  .cta-section h2 { font-size:clamp(2.2rem,5vw,3.8rem); max-width:700px; margin:0 auto; }
+  .cta-section p { color:var(--muted); margin:20px auto 0; max-width:500px; line-height:1.7; }
+  .cta-btns { display:flex; gap:16px; justify-content:center; margin-top:44px; flex-wrap:wrap; }
+  .whatsapp-btn { background:#25D366; color:#fff; padding:16px 36px; border-radius:100px; font-weight:700; font-size:15px; text-decoration:none; display:flex; align-items:center; gap:10px; transition:all .3s; box-shadow:0 0 25px rgba(37,211,102,0.3); }
+  .whatsapp-btn:hover { transform:translateY(-3px); box-shadow:0 0 45px rgba(37,211,102,0.5); }
+
+  footer { background: rgba(0,0,0,0.5); border-top: 1px solid var(--glass-border); padding: 60px 6% 40px; }
+  .footer-inner { display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; max-width:1200px; margin:0 auto; }
+  .footer-brand img { height:36px; margin-bottom:16px; }
+  .footer-brand p { color:var(--muted); font-size:14px; line-height:1.7; max-width:280px; margin-top:12px; }
+  .footer-col h4 { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:20px; }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .footer-col a { color:var(--muted); text-decoration:none; font-size:14px; transition:color .3s; }
+  .footer-col a:hover { color:var(--green); }
+  .footer-bottom { border-top:1px solid var(--glass-border); margin-top:48px; padding-top:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; max-width:1200px; margin-inline:auto; }
+  .footer-bottom p { color:var(--muted); font-size:13px; }
+  .social-icons { display:flex; gap:12px; }
+  .social-icon { width:38px; height:38px; border-radius:50%; background:var(--glass); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:center; font-size:16px; text-decoration:none; transition:all .3s; }
+  .social-icon:hover { border-color:var(--green); background:rgba(34,197,94,0.15); transform:translateY(-3px); }
+  .footer-tagline { color:var(--green); font-weight:600; font-size:14px; }
+
+  .reveal { opacity:0; transform:translateY(40px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ===== PAYMENT MODAL ===== */
+  .modal-overlay { display:none; position:fixed; inset:0; z-index:999; background:rgba(0,0,0,0.88); backdrop-filter:blur(14px); align-items:center; justify-content:center; padding:20px; }
+  .modal-overlay.active { display:flex; animation: modalIn .3s ease; }
+  @keyframes modalIn { from{opacity:0;transform:scale(0.94);} to{opacity:1;transform:scale(1);} }
+  .modal-box { background: linear-gradient(160deg, #07101f, #0d1a2e); border: 1px solid rgba(34,197,94,0.3); border-radius:28px; padding:40px 36px; max-width:530px; width:100%; position:relative; box-shadow: 0 0 80px rgba(34,197,94,0.12), 0 40px 100px rgba(0,0,0,0.7); max-height:92vh; overflow-y:auto; }
+  .modal-box::-webkit-scrollbar { width:4px; }
+  .modal-box::-webkit-scrollbar-thumb { background:var(--green-dark); border-radius:4px; }
+  .modal-close { position:absolute; top:18px; right:20px; background:rgba(255,255,255,0.07); border:none; color:var(--text); width:36px; height:36px; border-radius:50%; font-size:18px; cursor:pointer; transition:all .3s; display:flex; align-items:center; justify-content:center; }
+  .modal-close:hover { background:rgba(239,68,68,0.2); color:#ef4444; }
+
+  .modal-header-top { text-align:center; margin-bottom:24px; }
+  .modal-header-top h3 { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; }
+  .modal-header-top p { color:var(--muted); font-size:13px; margin-top:6px; }
+
+  .modal-product-info { display:flex; align-items:center; gap:14px; padding:14px 18px; background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.2); border-radius:14px; margin-bottom:26px; }
+  .modal-product-icon { font-size:26px; }
+  .modal-product-name { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; }
+  .modal-product-price { font-size:14px; color:var(--green); font-weight:600; margin-top:2px; }
+
+  .modal-step-label { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .modal-step-label span { background:var(--green); color:#030712; width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; }
+
+  .payment-methods { display:flex; flex-direction:column; gap:12px; margin-bottom:26px; }
+  .pay-method { background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09); border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:12px; transition:border-color .3s; }
+  .pay-method:hover { border-color:rgba(34,197,94,0.3); }
+  .pay-logo { width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+  .pay-logo.bkash { background:rgba(226,19,110,0.15); border:1px solid rgba(226,19,110,0.25); }
+  .pay-logo.nagad { background:rgba(249,148,22,0.15); border:1px solid rgba(249,148,22,0.25); }
+  .pay-logo.rocket { background:rgba(139,31,169,0.15); border:1px solid rgba(139,31,169,0.25); }
+  .pay-logo.upay { background:rgba(0,150,100,0.15); border:1px solid rgba(0,150,100,0.25); }
+  .pay-info { flex:1; min-width:0; }
+  .pay-name { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; }
+  .pay-number { font-size:17px; font-weight:700; color:var(--green); font-family:'DM Sans',sans-serif; letter-spacing:1.5px; margin-top:2px; }
+  .pay-type { font-size:11px; color:var(--muted); margin-top:1px; }
+  .copy-btn { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); color:var(--green); padding:9px 16px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; transition:all .25s; white-space:nowrap; display:flex; align-items:center; gap:5px; flex-shrink:0; }
+  .copy-btn:hover { background:rgba(34,197,94,0.25); transform:scale(1.04); }
+  .copy-btn.copied { background:rgba(34,197,94,0.3); color:#fff; border-color:var(--green); }
+
+  .modal-instructions { background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:16px; padding:18px 20px; margin-bottom:22px; }
+  .instr-step { display:flex; gap:10px; margin-bottom:10px; }
+  .instr-step:last-child { margin-bottom:0; }
+  .instr-num { width:22px; height:22px; border-radius:50%; background:var(--green); color:#030712; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+  .instr-text { font-size:13px; color:var(--muted); line-height:1.6; }
+  .instr-text strong { color:var(--green); }
+
+  .modal-wa-btn { display:flex; align-items:center; justify-content:center; gap:10px; background:#25D366; color:#fff; padding:16px; border-radius:100px; font-weight:700; font-size:15px; text-decoration:none; width:100%; transition:all .3s; box-shadow:0 0 25px rgba(37,211,102,0.3); border:none; cursor:pointer; }
+  .modal-wa-btn:hover { transform:translateY(-2px); box-shadow:0 0 40px rgba(37,211,102,0.5); }
+
+  /* TOAST */
+  .toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--green); color:#030712; padding:12px 24px; border-radius:100px; font-weight:700; font-size:14px; z-index:9999; opacity:0; transition:all .3s; pointer-events:none; white-space:nowrap; box-shadow:0 0 30px rgba(34,197,94,0.4); }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+  @media(max-width:900px) { .envato-inner { grid-template-columns:1fr; gap:40px; } .footer-inner { grid-template-columns:1fr 1fr; } .float-card { display:none; } }
+  @media(max-width:640px) { nav { padding:14px 5%; } .nav-links { display:none; } .footer-inner { grid-template-columns:1fr; gap:36px; } .offer-inner { padding:40px 24px; } .hero-btns, .cta-btns { flex-direction:column; align-items:center; } .btn-primary, .btn-secondary { width:100%; max-width:320px; text-align:center; } .modal-box { padding:28px 18px; } .pay-number { font-size:15px; } }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">✅ Copied!</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div class="modal-header-top">
+      <h3>💳 Payment করুন</h3>
+      <p>নিচের যেকোনো পদ্ধতিতে Payment করুন, তারপর WhatsApp-এ জানান</p>
+    </div>
+
+    <div class="modal-product-info">
+      <div class="modal-product-icon" id="modalIcon">🌿</div>
+      <div>
+        <div class="modal-product-name" id="modalName">Envato Elements</div>
+        <div class="modal-product-price" id="modalPrice">৳ ৩৯০/মাস</div>
+      </div>
+    </div>
+
+    <div class="modal-step-label"><span>1</span> নিচের যেকোনো নম্বরে Send Money করুন</div>
+
+    <div class="payment-methods">
+      <div class="pay-method">
+        <div class="pay-logo bkash">💗</div>
+        <div class="pay-info">
+          <div class="pay-name" style="color:#e2136e;">bKash</div>
+          <div class="pay-number">01869107564</div>
+          <div class="pay-type">Personal Number — Send Money</div>
+        </div>
+        <button class="copy-btn" onclick="copyNum('01869107564', this)">📋 Copy</button>
+      </div>
+      <div class="pay-method">
+        <div class="pay-logo nagad">🟠</div>
+        <div class="pay-info">
+          <div class="pay-name" style="color:#f99416;">Nagad</div>
+          <div class="pay-number">01331261703</div>
+          <div class="pay-type">Personal Number — Send Money</div>
+        </div>
+        <button class="copy-btn" onclick="copyNum('01331261703', this)">📋 Copy</button>
+      </div>
+      <div class="pay-method">
+        <div class="pay-logo rocket">🟣</div>
+        <div class="pay-info">
+          <div class="pay-name" style="color:#9b59b6;">Rocket</div>
+          <div class="pay-number">01869107564</div>
+          <div class="pay-type">Personal Number — Send Money</div>
+        </div>
+        <button class="copy-btn" onclick="copyNum('01869107564', this)">📋 Copy</button>
+      </div>
+      <div class="pay-method">
+        <div class="pay-logo upay">🟢</div>
+        <div class="pay-info">
+          <div class="pay-name" style="color:#00b37a;">Upay</div>
+          <div class="pay-number">01869107564</div>
+          <div class="pay-type">Personal Number — Send Money</div>
+        </div>
+        <button class="copy-btn" onclick="copyNum('01869107564', this)">📋 Copy</button>
+      </div>
+    </div>
+
+    <div class="modal-step-label"><span>2</span> WhatsApp-এ কনফার্ম করুন</div>
+
+    <div class="modal-instructions">
+      <div class="instr-step"><div class="instr-num">1</div><div class="instr-text">উপরের যেকোনো নম্বরে <strong>Payment সম্পন্ন</strong> করুন</div></div>
+      <div class="instr-step"><div class="instr-num">2</div><div class="instr-text">নিচের WhatsApp বাটনে ক্লিক করুন</div></div>
+      <div class="instr-step"><div class="instr-num">3</div><div class="instr-text">Message-এ আপনার <strong>Transaction ID</strong> অথবা Payment-এর <strong>শেষ ২ ডিজিট</strong> লিখে পাঠান</div></div>
+      <div class="instr-step"><div class="instr-num">4</div><div class="instr-text">Confirm হলেই আপনার Subscription <strong>Instant Activate!</strong> ⚡</div></div>
+    </div>
+
+    <a class="modal-wa-btn" id="modalWaBtn" href="https://wa.me/8801906425384" target="_blank">
+      📲 WhatsApp-এ কনফার্ম করুন
+    </a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <img src="Envify logo(green).jpeg" alt="Envify" onerror="this.style.display='none';this.parentNode.innerHTML+='<span class=nav-logo-text>Envify</span>'">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-floats">
+    <div class="float-card"><span>🎨</span><span>Envato Elements</span></div>
+    <div class="float-card"><span>🎵</span><span>Spotify Premium</span></div>
+    <div class="float-card"><span>🎬</span><span>Netflix Premium</span></div>
+    <div class="float-card"><span>▶️</span><span>YouTube Premium</span></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span>🌿 All Premium Subscriptions — One Place</div>
+    <h1>Unlimited Premium<br><span>Subscriptions</span><br>at the Best Price</h1>
+    <p class="hero-sub">Get Envato Elements, Netflix, Spotify, YouTube Premium & More — Delivered Instantly, Trusted by 2000+ Happy Clients</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">🛒 Buy Now</a>
+      <a href="#products" class="btn-secondary">Explore Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS BAR -->
+<div class="logos-bar reveal">
+  <p>Trusted Subscriptions We Offer</p>
+  <div class="logos-track">
+    <span class="logo-item">🎨 Envato</span>
+    <span class="logo-item">🎬 Netflix</span>
+    <span class="logo-item">🎵 Spotify</span>
+    <span class="logo-item">▶️ YouTube</span>
+    <span class="logo-item">🎨 Canva</span>
+    <span class="logo-item">💼 LinkedIn</span>
+  </div>
+</div>
+
+<!-- ENVATO SECTION -->
+<section class="envato-section" id="envato">
+  <div class="envato-inner">
+    <div class="envato-text reveal">
+      <p class="section-label">Featured Service</p>
+      <h2>Envato Elements —<br><em>Unlimited Creativity</em></h2>
+      <p>Access millions of premium digital assets for one incredible price. Everything a designer, freelancer, or creative professional needs.</p>
+      <div class="envato-features">
+        <div class="feat-item"><div class="feat-icon">♾️</div><div class="feat-text"><h4>Unlimited Downloads</h4><p>Download as many assets as you need, anytime</p></div></div>
+        <div class="feat-item"><div class="feat-icon">🖼️</div><div class="feat-text"><h4>Graphics, Templates & Videos</h4><p>Premium quality for every creative project</p></div></div>
+        <div class="feat-item"><div class="feat-icon">🔤</div><div class="feat-text"><h4>Fonts & UI Kits</h4><p>Thousands of professional design assets</p></div></div>
+        <div class="feat-item"><div class="feat-icon">💼</div><div class="feat-text"><h4>Perfect for Designers & Freelancers</h4><p>Everything you need to deliver stunning work</p></div></div>
+      </div>
+    </div>
+    <div class="envato-visual reveal">
+      <div class="envato-card">
+        <div class="envato-card-inner">
+          <div class="envato-card-logo">🌿 Envato Elements</div>
+          <div class="envato-stat">
+            <div class="estat"><div class="estat-num">16M+</div><div class="estat-label">Assets</div></div>
+            <div class="estat"><div class="estat-num">∞</div><div class="estat-label">Downloads</div></div>
+            <div class="estat"><div class="estat-num">1</div><div class="estat-label">Subscription</div></div>
+          </div>
+          <div class="envato-mini-cards">
+            <div class="mini-card"><span>🖼️</span><span>Stock Photos & Graphics</span><span class="mini-badge">Unlimited</span></div>
+            <div class="mini-card"><span>🎬</span><span>Video Templates</span><span class="mini-badge">Unlimited</span></div>
+            <div class="mini-card"><span>🔤</span><span>Fonts & Typefaces</span><span class="mini-badge">Unlimited</span></div>
+            <div class="mini-card"><span>🎵</span><span>Music & Audio</span><span class="mini-badge">Unlimited</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="products-header reveal">
+    <p class="section-label" style="justify-content:center;">Our Subscriptions</p>
+    <h2>Premium Picks,<br><em>Best Prices</em></h2>
+    <p>All the subscriptions you love, delivered instantly and securely through Envify.</p>
+  </div>
+  <div class="products-grid">
+
+    <!-- Envato Elements -->
+    <div class="product-card featured reveal">
+      <div class="product-img-wrap">
+        <img src="product/Envato Elements.jpeg" alt="Envato Elements" loading="lazy">
+        <div class="product-img-overlay"></div>
+        <span class="card-badge-top">⭐ Featured</span>
+        <span class="card-badge-save">৬৫% ছাড়!</span>
+      </div>
+      <div class="product-card-body">
+        <div class="card-header">
+          <div class="card-logo envato">🌿</div>
+          <h3>Envato Elements</h3>
+        </div>
+        <p class="benefit">Unlimited creative assets — templates, graphics, stock photos, videos, fonts & more. Designers ও Freelancers-দের জন্য সেরা।</p>
+        <div class="card-price-block">
+          <div>
+            <div class="price-old">৳ ১,০০০/মাস</div>
+            <div class="price-now">৳ ৩৫০ <small>/মাস</small></div>
+          </div>
+          <div class="price-save">৬৫০ টাকা সাশ্রয়</div>
+        </div>
+        <button class="card-btn" onclick="openModal('Envato Elements','🌿','৳ ৩৯০/মাস')">🛒 Buy Now</button>
+      </div>
+    </div>
+
+    <!-- Netflix -->
+    <div class="product-card reveal">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=600&q=80" alt="Netflix" loading="lazy">
+        <div class="product-img-overlay"></div>
+        <span class="card-badge-save">৫৫% ছাড়!</span>
+      </div>
+      <div class="product-card-body">
+        <div class="card-header">
+          <div class="card-logo netflix">🎬</div>
+          <h3>Netflix Premium</h3>
+        </div>
+        <p class="benefit">4K Ultra HD, ৪টি স্ক্রিন একসাথে। বিশ্বের সেরা মুভি, সিরিজ ও ডকুমেন্টারি — যেকোনো সময়, যেকোনো জায়গা।</p>
+        <div class="card-price-block">
+          <div>
+            <div class="price-old">৳ ৬৫০/মাস</div>
+            <div class="price-now">৳ ২৯০ <small>/মাস</small></div>
+          </div>
+          <div class="price-save">৩৬০ টাকা সাশ্রয়</div>
+        </div>
+        <button class="card-btn secondary" onclick="openModal('Netflix Premium','🎬','৳ ২৯০/মাস')">🛒 Buy Now</button>
+      </div>
+    </div>
+
+    <!-- Spotify -->
+    <div class="product-card reveal">
+      <div class="product-img-wrap">
+        <img src="product/Spotify Premium.webp" alt="Spotify" loading="lazy">
+        <div class="product-img-overlay"></div>
+        <span class="card-badge-save">৫৬% ছাড়!</span>
+      </div>
+      <div class="product-card-body">
+        <div class="card-header">
+          <div class="card-logo spotify">🎵</div>
+          <h3>Spotify Premium</h3>
+        </div>
+        <p class="benefit">বিজ্ঞাপন-মুক্ত মিউজিক, অফলাইন ডাউনলোড, unlimited skips। ১০ কোটি+ গান ও পডকাস্ট — সম্পূর্ণ বিরামহীন।</p>
+        <div class="card-price-block">
+          <div>
+            <div class="price-old">৳ ৫৯০/মাস</div>
+            <div class="price-now">৳ ২৬০ <small>/মাস</small></div>
+          </div>
+          <div class="price-save"> ৩৩০ টাকা সাশ্রয়</div>
+        </div>
+        <button class="card-btn secondary" onclick="openModal('Spotify Premium','🎵','৳ ১২০/মাস')">🛒 Buy Now</button>
+      </div>
+    </div>
+
+    <!-- YouTube -->
+    <div class="product-card reveal">
+      <div class="product-img-wrap">
+        <img src="product/YouTube Premium.avif" alt="YouTube Premium" loading="lazy">
+        <div class="product-img-overlay"></div>
+        <span class="card-badge-save">৪০% ছাড়!</span>
+      </div>
+      <div class="product-card-body">
+        <div class="card-header">
+          <div class="card-logo youtube">▶️</div>
+          <h3>YouTube Premium</h3>
+        </div>
+        <p class="benefit">বিজ্ঞাপন নেই, ব্যাকগ্রাউন্ড প্লে, অফলাইন ভিডিও + YouTube Music বিনামূল্যে। সম্পূর্ণ YouTube অভিজ্ঞতা।</p>
+        <div class="card-price-block">
+          <div>
+            <div class="price-old">৳  ২০০০/মাস</div>
+            <div class="price-now">৳ ১১৯৯ <small>/মাস</small></div>
+          </div>
+          <div class="price-save">৮০১ টাকা সাশ্রয়</div>
+        </div>
+        <button class="card-btn secondary" onclick="openModal('YouTube Premium','▶️','৳ ১৫০/মাস')">🛒 Buy Now</button>
+      </div>
+    </div>
+
+    <!-- Canva -->
+    <div class="product-card reveal">
+      <div class="product-img-wrap">
+        <img src="product/Canva Pro.jpeg" alt="Canva Pro" loading="lazy">
+        <div class="product-img-overlay"></div>
+        <span class="card-badge-save">৬০% ছাড়!</span>
+      </div>
+      <div class="product-card-body">
+        <div class="card-header">
+          <div class="card-logo canva">🎨</div>
+          <h3>Canva Pro</h3>
+        </div>
+        <p class="benefit">প্রিমিয়াম টেমপ্লেট, brand kits, magic resize, ১০ কোটি+ স্টক asset ও ব্যাকগ্রাউন্ড রিমুভার। যেকোনো ডিজাইন সহজেই।</p>
+        <div class="card-price-block">
+          <div>
+            <div class="price-old">৳ ৬০০/মাস</div>
+            <div class="price-now">৳ ২৪০ <small>/মাস</small></div>
+          </div>
+          <div class="price-save">৩৬০ টাকা সাশ্রয়</div>
+        </div>
+        <button class="card-btn secondary" onclick="openModal('Canva Pro','🎨','৳ ২৪০/মাস')">🛒 Buy Now</button>
+      </div>
+    </div>
+
+    <!-- More -->
+    <div class="product-card reveal" style="border-style:dashed; justify-content:center; align-items:center; text-align:center; padding:50px 28px;">
+      <div style="font-size:48px; margin-bottom:20px;">✨</div>
+      <h3>আরও আসছে...</h3>
+      <p class="benefit" style="margin-top:10px;">LinkedIn Premium, Adobe CC, Grammarly & আরও অনেক কিছু শীঘ্রই যোগ হচ্ছে!</p>
+      <a href="https://wa.me/8801906425384" target="_blank" class="card-btn secondary" style="margin-top:28px;">📲 জিজ্ঞেস করুন →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust-section" id="why">
+  <div class="reveal">
+    <p class="section-label" style="justify-content:center;">Why Choose Us</p>
+    <h2>কেন হাজারো মানুষ <em>Envify</em> বিশ্বাস করে?</h2>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-card reveal"><span class="trust-icon">✅</span><h3>Trusted Service</h3><p>২০০০+ সন্তুষ্ট গ্রাহক। আমরা বিশ্বাসযোগ্যতা ও সততার সাথে সেবা দিই।</p></div>
+    <div class="trust-card reveal"><span class="trust-icon">⚡</span><h3>Instant Delivery</h3><p>Payment-এর কয়েক মিনিটের মধ্যেই Subscription Deliver। কোনো অপেক্ষা নেই।</p></div>
+    <div class="trust-card reveal"><span class="trust-icon">🔒</span><h3>Secure Payment</h3><p>bKash, Nagad, Rocket ও Upay-এ নিরাপদ পেমেন্ট। সম্পূর্ণ যাচাইকৃত ও বিশ্বস্ত।</p></div>
+    <div class="trust-card reveal"><span class="trust-icon">💬</span><h3>24/7 Support</h3><p>WhatsApp-এ সার্বক্ষণিক সাপোর্ট। যেকোনো সমস্যায় আমরা তাৎক্ষণিক সমাধান দিই।</p></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section reveal">
+  <div class="stats-inner">
+    <div><div class="stat-num">2000+</div><div class="stat-label">Happy Clients Served</div></div>
+    <div><div class="stat-num">5★</div><div class="stat-label">Average Rating</div></div>
+    <div><div class="stat-num">⚡Fast</div><div class="stat-label">Delivery Guaranteed</div></div>
+    <div><div class="stat-num">24/7</div><div class="stat-label">Customer Support</div></div>
+    <div><div class="stat-num">5+</div><div class="stat-label">Premium Subscriptions</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="reviews">
+  <div class="testi-header reveal">
+    <p class="section-label" style="justify-content:center;">Happy Customers</p>
+    <h2>আমাদের গ্রাহকরা <em>কী বলেন</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Envify সত্যিই অসাধারণ! মাত্র কয়েক মিনিটে Envato Elements পেয়ে গেছি। দাম অনেক কম আর সার্ভিস একদম ফ্লওলেস।"</p>
+      <div class="testi-author"><div class="testi-avatar">R</div><div><div class="testi-name">Rakib Hassan</div><div class="testi-role">Graphic Designer, Dhaka</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"মাসের পর মাস Netflix ও Spotify নিচ্ছি। সবসময় সময়মতো, সবসময় আসল। সবাইকে strongly recommend করি!"</p>
+      <div class="testi-author"><div class="testi-avatar" style="background:linear-gradient(135deg,#7c3aed,#1d4ed8)">S</div><div><div class="testi-name">Sumaiya Islam</div><div class="testi-role">Content Creator</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Support team একদম দারুণ! প্রশ্নের সাথে সাথেই উত্তর, আর Delivery মাত্র ৫ মিনিটের মধ্যে। সেরা সার্ভিস!"</p>
+      <div class="testi-author"><div class="testi-avatar" style="background:linear-gradient(135deg,#0891b2,#16a34a)">F</div><div><div class="testi-name">Farhan Ahmed</div><div class="testi-role">Freelance Developer</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer-section">
+  <div class="offer-inner reveal">
+    <div class="offer-tag">🔥 Limited Time Offer</div>
+    <h2>অবিশ্বাস্য দামে পান <em>Premium Access</em></h2>
+    <p>এই অফার বেশিদিন থাকবে না — এখনই সুযোগ নিন এবং হাজারো সন্তুষ্ট গ্রাহকের দলে যোগ দিন।</p>
+    <button class="btn-primary" style="margin-top:36px;" onclick="openModal('Best Deal','🔥','Special Price')">🛒 এখনই নিন</button>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contact">
+  <div class="reveal">
+    <p class="section-label" style="justify-content:center;">Ready to Start?</p>
+    <h2>আজই শুরু করুন আপনার <em>Premium Experience</em></h2>
+    <p>Envify-তে যোগ দিন এবং সেরা দামে বিশ্বের সেরা Subscriptions পান — Instant Delivery Guaranteed।</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/8801906425384" target="_blank" class="whatsapp-btn">📲 WhatsApp-এ কথা বলুন</a>
+      <button class="btn-primary" onclick="openModal('Premium Subscription','✨','Best Price')">🛒 Order Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="/mnt/user-data/uploads/Envify_logo_white_.png" alt="Envify" onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('afterbegin','<span style=font-family:Syne,sans-serif;font-size:22px;font-weight:800;color:#22c55e>Envify</span>')">
+      <p>Premium digital subscriptions-এর একমাত্র গন্তব্য — তাৎক্ষণিক ডেলিভারি, হাজারো গ্রাহকের বিশ্বাস।</p>
+      <p class="footer-tagline" style="margin-top:16px">🌿 All Premium, One Place</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#products">Envato Elements</a></li>
+        <li><a href="#products">Netflix</a></li>
+        <li><a href="#products">Spotify Premium</a></li>
+        <li><a href="#products">YouTube Premium</a></li>
+        <li><a href="#products">Canva Pro</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom" style="margin-top:48px;">
+    <p>© 2025 Envify Subscription. All rights reserved.</p>
+    <div class="social-icons">
+      <a href="#" class="social-icon">📘</a>
+      <a href="#" class="social-icon">📸</a>
+      <a href="https://wa.me/8801906425384" target="_blank" class="social-icon">📲</a>
+      <a href="#" class="social-icon">▶️</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Modal
+function openModal(name, icon, price) {
+  document.getElementById('modalName').textContent = name;
+  document.getElementById('modalIcon').textContent = icon;
+  document.getElementById('modalPrice').textContent = price;
+  const msg = encodeURIComponent(
+    `হ্যালো Envify! 👋\n\nআমি *${name}* (${price}) অর্ডার করতে চাই।\n\nPayment করেছি ✅\n\nআমার Transaction ID / শেষ ২ ডিজিট: [এখানে লিখুন]\n\nঅনুগ্রহ করে আমার Subscription Activate করুন। ধন্যবাদ! 🙏`
+  );
+  document.getElementById('modalWaBtn').href = `https://wa.me/8801906425384?text=${msg}`;
+  document.getElementById('payModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('payModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('payModal').addEventListener('click', function(e) {
+  if(e.target === this) closeModal();
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+// Copy
+function copyNum(num, btn) {
+  const orig = btn.innerHTML;
+  const copy = () => {
+    btn.innerHTML = '✅ Copied!';
+    btn.classList.add('copied');
+    showToast('✅ ' + num.slice(0,5) + '-' + num.slice(5) + ' Copied!');
+    setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 2500);
+  };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(num).then(copy).catch(copy);
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = num; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); copy();
+  }
+}
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').style.background = window.scrollY > 50 ? 'rgba(3,7,18,0.97)' : 'rgba(3,7,18,0.7)';
+});
+</script>
+</body>
+</html>
